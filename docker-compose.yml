@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  web-auth:
+    build: .
+    ports:
+      - "8080:80"
+    networks:
+      - rede_segura
+    depends_on:
+      - db-auth
+
+  db-auth:
+    image: postgres:alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: authdb
+    volumes:
+      - pg_data_auth:/var/lib/postgresql/data
+    networks:
+      - rede_segura
+
+networks:
+  rede_segura:
+
+volumes:
+  pg_data_auth:
